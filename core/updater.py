@@ -37,8 +37,8 @@ APP_NAME = 'AudioLab'
 APP_ID = 'audiolab'
 GITHUB_REPO = 'UnifySuite/AudioLab'
 DEFAULT_VERSION = '1.2.2'
-FALLBACK_SETUP_ASSET = 'UnifySuite-AudioLab-Setup.exe'
-FALLBACK_ZIP_ASSET = 'UnifySuite-AudioLab.zip'
+FALLBACK_SETUP_ASSET = 'AudioLab-Setup.exe'
+FALLBACK_ZIP_ASSET = 'AudioLab.zip'
 EXCLUDED_ASSETS = ()
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"

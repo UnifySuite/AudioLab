@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-AudioLab
+name: Build and Release AudioLab
 
 on:
   push:
@@ -68,7 +68,7 @@ jobs:
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\AudioLab\*" -DestinationPath "UnifySuite-AudioLab.zip" -Force
+          Compress-Archive -Path "dist\AudioLab\*" -DestinationPath "AudioLab.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -90,10 +90,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-AudioLab-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-AudioLab-Setup.exe"
+          if (Test-Path "Output\AudioLab-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\AudioLab-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-AudioLab-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\AudioLab-Setup.exe"
             exit 1
           }
 
@@ -101,10 +101,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-AudioLab ${{ steps.tag_name.outputs.TAG }}
+          name: AudioLab ${{ steps.tag_name.outputs.TAG }}
           files: |
-            UnifySuite-AudioLab.zip
-            Output/UnifySuite-AudioLab-Setup.exe
+            AudioLab.zip
+            Output/AudioLab-Setup.exe
           draft: false
           prerelease: false
           generate_release_notes: true
