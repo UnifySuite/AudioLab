@@ -2,7 +2,7 @@
 ui/main_window.py
 ─────────────────
 Ventana Principal de AudioLab — Estudio de Síntesis Matemática y Efectos Procedurales.
-Diseño moderno Bento Grid / Media Hub Theme.
+Diseño moderno Bento Grid / UnifySuite Theme.
 - Reproducción continua en tiempo real (Play/Stop unificado).
 - Exportación directa a .WAV en tiempo real según duración y Hz configurados.
 - Visualizador multi-espectro con modo Barrido progresivo reiniciable y controles de Zoom.
@@ -52,7 +52,7 @@ class AudioLabWindow(QMainWindow):
 
     def _setup_icon(self):
         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        icon_path = os.path.join(base_dir, "assets", "hub", "Media-Hub.ico")
+        icon_path = os.path.join(base_dir, "assets", "hub", "UnifySuite.ico")
         if os.path.isfile(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 

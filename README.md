@@ -1,6 +1,6 @@
 # AudioLab 🎧⚡
 
-Laboratorio de Síntesis Matemática y Generador Procedural de Efectos de Sonido (SFX) para **Media Hub**.
+Laboratorio de Síntesis Matemática y Generador Procedural de Efectos de Sonido (SFX) para **UnifySuite**.
 
 Desarrollado en **Python Puro con PyQt6** y empaquetado para Windows mediante **PyInstaller (`AudioLab.spec`)**.
 
